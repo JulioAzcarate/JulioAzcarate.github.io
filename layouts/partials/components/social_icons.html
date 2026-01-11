@@ -1,0 +1,24 @@
+{{/*
+Componente: Iconos Sociales
+Uso: {{ partial "components/social_icons.html" .Params.social }}
+
+Recibe un diccionario de parámetros (ej: .Site.Params.social o .Params.social de una página).
+Itera sobre la lista definida en data/social.yaml y muestra los iconos si el valor existe en los parámetros recibidos.
+*/}}
+
+{{ $socialParams := . }}
+
+<div class="social-icons">
+    {{ range site.Data.social }}
+    {{/* Buscamos si el parámetro (ej: github_user) existe en los datos pasados al partial */}}
+    {{ $userValue := index $socialParams .param }}
+
+    {{/* Si existe valor, renderizamos el icono */}}
+    {{ if $userValue }}
+    <a href="{{ printf .format $userValue }}" target="_blank" rel="noopener noreferrer"
+        class="btn btn-outline-secondary btn-sm m-1" aria-label="{{ .label }}">
+        <i class="{{ .icon }}"></i>
+    </a>
+    {{ end }}
+    {{ end }}
+</div>

@@ -1,0 +1,29 @@
+{{ define "main" }}
+<!-- 
+    LAYOUT DE INICIO DINÁMICO
+    
+    En lugar de escribir el HTML directamente aquí, este layout:
+    1. Lee la configuración 'params.homepage.sections' del archivo hugo.toml.
+    2. Ordena las secciones por 'weight' (peso).
+    3. Carga el archivo partial correspondiente para cada sección.
+    
+    Esto permite reordenar, agregar o quitar secciones simplemente editando hugo.toml,
+    sin tocar el código HTML.
+-->
+
+{{ range sort .Site.Params.homepage.sections "weight" }}
+<!-- 
+        Construimos el nombre del partial dinámicamente.
+        Ejemplo: "home/hero.html", "home/about.html"
+    -->
+{{ $partialName := printf "home/%s.html" .template }}
+
+<!-- 
+        Pasamos un contexto personalizado al partial.
+        'Page': La página actual (para acceder a .Title, .Content, etc.)
+        'Params': Los parámetros específicos de esta sección definidos en hugo.toml (ej: title, source, count)
+    -->
+{{ partial $partialName (dict "Page" $ "Params" .) }}
+{{ end }}
+
+{{ end }}

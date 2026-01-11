@@ -1,0 +1,41 @@
+<!-- SECCIÓN ABOUT ME -->
+<section id="about" class="py-5 bg-body-tertiary">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+                {{ $avatar := resources.Get .Page.Site.Params.author.avatar }}
+                {{ if $avatar }}
+                {{ $avatar := $avatar.Fill "400x400 Center" }}
+                <img src="{{ $avatar.RelPermalink }}"
+                    alt="{{ .Page.Site.Params.author.first_name }} {{ .Page.Site.Params.author.last_name }}"
+                    class="img-fluid rounded-circle shadow" width="200" height="200">
+                {{ else }}
+                <!-- Placeholder si no hay imagen definida o encontrada -->
+                <div class="bg-secondary rounded-circle d-inline-block shadow"
+                    style="width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                    {{ substr .Page.Site.Params.author.first_name 0 1 }}{{ substr .Page.Site.Params.author.last_name 0 1
+                    }}
+                </div>
+                {{ end }}
+                <!-- Nombre -->
+                <h2 class="fw-bold">{{ .Page.Site.Params.author.first_name }} {{ .Page.Site.Params.author.last_name }}
+                </h2>
+                <!-- Redes Sociales debajo de la foto -->
+                <div class="mt-3">
+                    {{ partial "components/social_icons.html" .Page.Site.Params.social }}
+                </div>
+            </div>
+            <div class="col-md-8">
+                {{ with .Page.Site.GetPage "/about" }}
+                <h2 class="fw-bold">{{ .Title }}</h2>
+                <div class="lead">
+                    {{ .Content }}
+                </div>
+                {{ end }}
+                <a href="/cv" class="btn btn-outline-primary">
+                    <i class="fas fa-file-alt me-2"></i>{{ T "view_cv" }}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

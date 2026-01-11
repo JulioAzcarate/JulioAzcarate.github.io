@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tags on Julio Azcarate</title>
+    <link>http://localhost:1313/en/tags/</link>
+    <description>Recent content in Tags on Julio Azcarate</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 21 Dec 2023 10:00:00 -0300</lastBuildDate>
+    <atom:link href="http://localhost:1313/en/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bootstrap</title>
+      <link>http://localhost:1313/en/tags/bootstrap/</link>
+      <pubDate>Thu, 21 Dec 2023 10:00:00 -0300</pubDate>
+      <guid>http://localhost:1313/en/tags/bootstrap/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Hugo</title>
+      <link>http://localhost:1313/en/tags/hugo/</link>
+      <pubDate>Thu, 21 Dec 2023 10:00:00 -0300</pubDate>
+      <guid>http://localhost:1313/en/tags/hugo/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Web</title>
+      <link>http://localhost:1313/en/tags/web/</link>
+      <pubDate>Thu, 21 Dec 2023 10:00:00 -0300</pubDate>
+      <guid>http://localhost:1313/en/tags/web/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

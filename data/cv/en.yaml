@@ -1,0 +1,132 @@
+# FULL ACADEMIC CV - Julio César Azcárate
+# Extracted from LaTeX (moderncv) source
+
+personal_information:
+  name: Julio César Azcárate
+  current_position: Adjunct Researcher (CONICET)
+  institution: Centro Atómico Bariloche - CNEA
+  contact:
+    email: jcazcarate@cab.cnea.gov.ar
+    phone_personal: "+54 (9221) 544 6244"
+    phone_office: "+54 (294) 444 5147 Int. 5147"
+    address: Lonquimay 3705, dpto. Mutisia, Melipal. Bariloche, Argentina
+    web: fisica.cab.cnea.gov.ar/metales
+  identifiers:
+    orcid: "0000-0002-1114-4611"
+    google_scholar: "ocelNVUAAAAJ&hl"
+    research_gate: "JulioAzcarate"
+    linkedin: "Julio-Azcarate"
+
+education:
+  - degree: PhD in Exact Sciences (Chemistry)
+    institution: Universidad Nacional de La Plata (UNLP)
+    period: 2009 -- 2014
+    thesis_title: "Estudio sobre la modificación de nanopartículas metálicas para el desarrollo de sensores fluorescentes foto-modulables"
+    advisors: [M. H. Fonticelli, E. A. Jares-Erijman]
+    grade: "10/10 (Outstanding)"
+  - degree: Licentiate in Chemistry (Organic Chemistry)
+    institution: Universidad Nacional de La Plata (UNLP)
+    graduation_date: 2009-03-13
+    grade: 8.17/10
+
+academic_background_and_appointments:
+  - position: Adjunct Researcher
+    institution: CONICET / Centro Atómico Bariloche
+    period: 2020 -- actually
+  - position: Assistant Researcher
+    institution: CONICET / Centro Atómico Bariloche
+    period: 2017 -- 2020
+  - position: Post-Doctoral Fellow
+    institution: CONICET
+    period: 2015 -- 2017
+  - position: Graduate Teaching Assistant
+    institution: Universidad Nacional de La Plata
+    period: 2011 -- 2017
+
+grants_and_funding:
+  - role: Principal Investigator
+    project: "PICT-2018-01306: Estudio del daño por irradiación en nanomateriales"
+    agency: Agencia Nacional de Promoción Científica y Tecnológica (ANPCyT)
+    amount: "700,000 ARS"
+    period: 2019 -- 2022
+  - role: Member / Co-Investigator
+    project: "PIP-CONICET: Nanopartículas metálicas con aplicaciones en catálisis"
+    agency: CONICET
+    period: 2017 -- 2019
+
+teaching:
+  postgraduate_courses:
+    - course: "Introduction to Transmission Electron Microscopy (TEM)"
+      role: Teaching Assistant
+      institution: Instituto Balseiro
+      period: 2016 -- Present
+  undergraduate_courses:
+    - course: "Organic Chemistry (Basic, Advanced, Analysis, Synthesis)"
+      role: Graduate Teaching Assistant
+      institution: UNLP
+      period: 2007 -- 2014
+  supervision:
+    - student: Lic. Natalia D. Aagaard
+      type: Summer training fellowship
+      topic: "Synthesis and colloidal stability of silver nanoparticles"
+      date: 2016
+    - student: Maria Ángela Alvarez Manso
+      type: Undergraduate Thesis (Experimental)
+      topic: "Functionalization of silver nanoparticles"
+      period: 2012 -- 2013
+
+scientific_outreach_and_events:
+  oral_presentations:
+    - date: "March, 2019"
+      type: Invited Talk
+      event: Argentian Chemistry Congress
+      title: "Scope of TEM in the Chemical and Structural Characterization of Nanomaterials"
+    - date: "May, 2018"
+      type: Invited Talk
+      event: 5th Argentinian Microscopy Congress
+      title: "Characterization of Nanoparticles in Complex Matrix"
+    - date: "April, 2016"
+      event: 4th Argentinian Microscopy Congress
+      title: "Radiation Damage Induced by TEM"
+  poster_presentations:
+    total: 17
+    highlight: "XIV Anual Meeting of Argentinian Cristalography Association (2018): HRTEM image interpretation of Ag nanoparticles"
+
+reviewer_activity:
+  journals:
+    - Langmuir (ACS)
+    - Journal of Physical Chemistry C (ACS)
+    - Journal of Colloid and Interface Science (Elsevier)
+  agencies:
+    - Project Evaluator for PICT (FONCYT, Argentina)
+    - Project Evaluator for NCN (Poland)
+
+technical_skills:
+  experimental_techniques:
+    - TEM (Transmission Electron Microscopy): [HRTEM, EELS, EDS/EDX]
+    - XPS (X-ray Photoelectron Spectroscopy)
+    - Synchrotron Methods: [XAFS]
+    - Others: [DLS, FT-IR, UV-Vis]
+  software_and_computing:
+    - Analysis: [Digital Micrograph, ImageJ, JEMS, Igor Pro, CasaXPS, Origin, QtiPlot]
+    - Documentation: [LaTeX, Zotero, Mendeley]
+    - Programming: [Python (Beginner)]
+    - Graphics: [Corel, Inkscape, Gimp]
+
+awards_and_fellowships:
+  - title: Post-Doctoral Fellowship
+    institution: CONICET
+    year: 2015
+  - title: Doctoral Fellowship Type II
+    institution: CONICET / ANPCyT
+    year: 2012
+  - title: Honorary Membership (Nano-Bio-Med)
+    institution: ICTP, Trieste, Italy
+    year: 2011
+  - title: Doctoral Fellowship Type I
+    institution: CONICET / ANPCyT
+    year: 2009
+
+memberships:
+  - AACr: Asociación Argentina de Cristalografía
+  - SAMIC: Sociedad Argentina de Microscopia

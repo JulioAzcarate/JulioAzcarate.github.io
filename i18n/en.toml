@@ -1,0 +1,86 @@
+[view_cv]
+other = "View Full Curriculum Vitae"
+
+[footer_rights]
+other = "All rights reserved."
+
+[cv_summary]
+other = "Summary"
+
+[cv_experience]
+other = "Professional Experience"
+
+[cv_education]
+other = "Education"
+
+[cv_publications]
+other = "Publications"
+
+[cv_skills]
+other = "Skills"
+
+[cv_languages]
+other = "Languages"
+
+[table_of_contents]
+other = "Table of Contents"
+
+[related_posts]
+other = "Related Posts"
+
+[no_related_posts]
+other = "No related posts found."
+
+[newsletter_title]
+other = "Subscribe to Newsletter"
+
+[newsletter_text]
+other = "Get the latest updates directly in your inbox."
+
+[subscribe]
+other = "Subscribe"
+
+[read_more]
+other = "Read more"
+
+[contact_title]
+other = "Contact"
+
+[contact_name]
+other = "Name"
+
+[contact_name_placeholder]
+other = "Your full name"
+
+[contact_email]
+other = "Email Address"
+
+[contact_email_placeholder]
+other = "name@example.com"
+
+[contact_message]
+other = "Message"
+
+[contact_message_placeholder]
+other = "How can I help you?"
+
+[contact_submit]
+other = "Send Message"
+
+[rss_title]
+other = "Subscribe via RSS"
+
+[rss_text]
+other = "Stay up to date with my latest posts directly in your favorite feed reader."
+
+[rss_button]
+other = "RSS Feed"
+
+[projects_title]
+other = "Featured Projects"
+
+[latest_posts_title]
+other = "Latest Posts"
+
+[research_title]
+other = "Research"

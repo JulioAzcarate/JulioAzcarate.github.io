@@ -1,0 +1,17 @@
+<!-- SECCIÓN RSS -->
+<section id="rss" class="py-5 bg-dark text-white text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <i class="fas fa-rss fa-3x mb-3 text-warning"></i>
+                <h2>{{ T "rss_title" }}</h2>
+                <p class="lead">{{ T "rss_text" }}</p>
+                {{ with .Page.OutputFormats.Get "RSS" }}
+                <a href="{{ .RelPermalink }}" class="btn btn-outline-light btn-lg mt-2">
+                    <i class="fas fa-rss me-2"></i>{{ T "rss_button" }}
+                </a>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+</section>

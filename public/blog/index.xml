@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Blog on Julio Azcárate</title>
+    <link>http://localhost:1313/blog/</link>
+    <description>Recent content in Blog on Julio Azcárate</description>
+    <generator>Hugo</generator>
+    <language>es</language>
+    <lastBuildDate>Thu, 21 Dec 2023 10:00:00 -0300</lastBuildDate>
+    <atom:link href="http://localhost:1313/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Mi Primer Post con Hugo y Bootstrap</title>
+      <link>http://localhost:1313/blog/mi-primer-post/</link>
+      <pubDate>Thu, 21 Dec 2023 10:00:00 -0300</pubDate>
+      <guid>http://localhost:1313/blog/mi-primer-post/</guid>
+      <description>Este es un post de prueba para verificar las nuevas funcionalidades del blog: thumbnails, TOC y sidebar con posts relacionados.</description>
+    </item>
+    <item>
+      <title>Mi Primer Post</title>
+      <link>http://localhost:1313/blog/primer-post/</link>
+      <pubDate>Fri, 27 Oct 2023 10:00:00 -0300</pubDate>
+      <guid>http://localhost:1313/blog/primer-post/</guid>
+      <description>&lt;p&gt;Este es el contenido de mi primer post en el blog. Aquí puedo escribir sobre mis investigaciones, proyectos o cualquier otro tema de interés.&lt;/p&gt;&#xA;&lt;h2 id=&#34;subtítulo&#34;&gt;Subtítulo&lt;/h2&gt;&#xA;&lt;p&gt;Bootstrap se encarga de que esto se vea bien.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

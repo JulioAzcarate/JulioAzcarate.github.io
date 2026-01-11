@@ -1,0 +1,12 @@
+<!-- 
+    SCRIPTS JAVASCRIPT
+    Aquí procesamos y cargamos el JS de Bootstrap.
+-->
+
+<!-- 
+    1. resources.Get: Busca el archivo JS de Bootstrap en node_modules.
+    2. minify: Lo comprime.
+    3. fingerprint: Agrega hash para caché.
+-->
+{{ $js := resources.Get "node_modules/bootstrap/dist/js/bootstrap.bundle.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}"></script>

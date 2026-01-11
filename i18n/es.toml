@@ -1,0 +1,86 @@
+[view_cv]
+other = "Ver Curriculum Vitae Completo"
+
+[footer_rights]
+other = "Todos los derechos reservados."
+
+[cv_summary]
+other = "Resumen"
+
+[cv_experience]
+other = "Experiencia Profesional"
+
+[cv_education]
+other = "Educación"
+
+[cv_publications]
+other = "Publicaciones"
+
+[cv_skills]
+other = "Habilidades"
+
+[cv_languages]
+other = "Idiomas"
+
+[table_of_contents]
+other = "Tabla de Contenidos"
+
+[related_posts]
+other = "Entradas Relacionadas"
+
+[no_related_posts]
+other = "No se encontraron entradas relacionadas."
+
+[newsletter_title]
+other = "Suscríbete al Newsletter"
+
+[newsletter_text]
+other = "Recibe las últimas novedades directamente en tu bandeja de entrada."
+
+[subscribe]
+other = "Suscribirse"
+
+[read_more]
+other = "Leer más"
+
+[contact_title]
+other = "Contacto"
+
+[contact_name]
+other = "Nombre"
+
+[contact_name_placeholder]
+other = "Tu nombre completo"
+
+[contact_email]
+other = "Correo Electrónico"
+
+[contact_email_placeholder]
+other = "nombre@ejemplo.com"
+
+[contact_message]
+other = "Mensaje"
+
+[contact_message_placeholder]
+other = "¿En qué puedo ayudarte?"
+
+[contact_submit]
+other = "Enviar Mensaje"
+
+[rss_title]
+other = "Suscríbete vía RSS"
+
+[rss_text]
+other = "Mantente al día con mis últimas publicaciones directamente en tu lector de feeds favorito."
+
+[rss_button]
+other = "Feed RSS"
+
+[projects_title]
+other = "Proyectos Destacados"
+
+[latest_posts_title]
+other = "Últimas Publicaciones"
+
+[research_title]
+other = "Investigación"

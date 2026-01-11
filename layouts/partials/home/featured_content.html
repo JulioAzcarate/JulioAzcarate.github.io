@@ -1,0 +1,39 @@
+<!-- SECCIÓN CONTENIDO DESTACADO (Proyectos / Blog) -->
+{{ $sectionTitle := T .Params.title | default .Params.title }}
+{{ $source := .Params.source }}
+{{ $count := .Params.count | default 3 }}
+
+<section id="featured-{{ $source }}" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">{{ $sectionTitle }}</h2>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <!-- 
+                Obtenemos las páginas de la sección especificada en 'source'.
+                Usamos 'where' para filtrar por sección y 'first' para limitar la cantidad.
+            -->
+            {{ $pages := where .Page.Site.RegularPages "Section" $source }}
+            {{ range first $count $pages }}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <small class="text-muted">{{ .Date.Format "Jan 2, 2006" }}</small>
+                        <h5 class="card-title mt-2"><a href="{{ .RelPermalink }}"
+                                class="text-decoration-none text-reset">{{ .Title }}</a></h5>
+                        <p class="card-text">{{ .Summary | truncate 100 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0">
+                        <a href="{{ .RelPermalink }}" class="btn btn-sm btn-outline-primary">{{ T "read_more" }}</a>
+                    </div>
+                </div>
+            </div>
+            {{ else }}
+            <div class="col-12 text-center">
+                <p class="text-muted">{{ T "no_content" }}</p>
+            </div>
+            {{ end }}
+        </div>
+        <div class="text-center mt-4">
+            <a href="/{{ $source }}" class="btn btn-outline-secondary">{{ T "view_all_in" }} {{ $sectionTitle }}</a>
+        </div>
+    </div>
+</section>

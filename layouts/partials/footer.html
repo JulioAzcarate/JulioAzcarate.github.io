@@ -1,0 +1,19 @@
+<footer class="bg-body-tertiary py-5 mt-auto">
+    <div class="container text-center">
+
+        <!-- Redes Sociales (Usando el componente reutilizable) -->
+        <div class="mb-4">
+            {{ partial "components/social_icons.html" .Site.Params.social }}
+        </div>
+
+        <!-- Copyright -->
+        <p class="mb-0 text-muted">
+            &copy; {{ now.Year }} {{ .Site.Title }}.
+            {{ T "footer_rights" | default "Todos los derechos reservados." }}
+        </p>
+        <small class="text-muted">
+            Powered by <a href="https://gohugo.io" target="_blank" class="text-reset text-decoration-none">Hugo</a>
+            & <a href="https://getbootstrap.com" target="_blank" class="text-reset text-decoration-none">Bootstrap</a>.
+        </small>
+    </div>
+</footer>

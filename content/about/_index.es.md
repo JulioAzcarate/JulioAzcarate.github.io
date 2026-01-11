@@ -1,0 +1,5 @@
+---
+title: "Sobre Mí"
+---
+Soy Doctor en Química por la [Facultad de Ciencias Exactas](https://www.exactas.unlp.edu.ar) de la [Universidad Nacional de La Plata (UNLP)](https://www.unlp.edu.ar). Actualmente trabajo como Investigador del [CONICET](https://www.conicet.gov.ar/) en el Departamento de Materiales Funcionales y Estructurales, de la Gerencia de Fisica del [Centro Atómico Bariloche (CAB)](https://www.argentina.gob.ar/cnea/cab). perteneciente a la [Comision Nacional de Energia Atomica (CNEA)](https://www.argentina.gob.ar/cnea).
+Mi investigación se centra en el desarrollo de nuevos nanomateriales plasmonicos para aplicaciones en energía, fotocatalisis y sensores. Asimismo, tambien trabajo en la caracterizacion de materiales mediante diferentes técnicas de microscopia electronica de transmisión.

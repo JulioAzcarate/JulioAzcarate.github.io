@@ -1,0 +1,44 @@
+# Definición de redes sociales y plataformas académicas.
+# El orden aquí determina el orden de visualización en el sitio.
+
+- id: "email"
+  param: "email"
+  icon: "fas fa-envelope"
+  format: "mailto:%s"
+  label: "Email"
+
+- id: "github"
+  param: "github_user"
+  icon: "fab fa-github"
+  format: "https://github.com/%s"
+  label: "GitHub"
+
+- id: "linkedin"
+  param: "linkedin_user"
+  icon: "fab fa-linkedin-in"
+  format: "https://linkedin.com/in/%s"
+  label: "LinkedIn"
+
+- id: "twitter"
+  param: "twitter_user"
+  icon: "fab fa-x-twitter"
+  format: "https://twitter.com/%s"
+  label: "Twitter"
+
+- id: "google_scholar"
+  param: "google_scholar_user"
+  icon: "ai ai-google-scholar"
+  format: "https://scholar.google.com/citations?user=%s"
+  label: "Google Scholar"
+
+- id: "researchgate"
+  param: "researchgate_user"
+  icon: "ai ai-researchgate"
+  format: "https://www.researchgate.net/profile/%s"
+  label: "ResearchGate"
+
+- id: "orcid"
+  param: "orcid_user"
+  icon: "ai ai-orcid"
+  format: "https://orcid.org/%s"
+  label: "ORCID"

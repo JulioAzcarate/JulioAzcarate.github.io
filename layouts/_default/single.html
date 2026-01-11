@@ -1,0 +1,117 @@
+{{ define "main" }}
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Contenido Principal -->
+        <div class="{{ if ne .Params.show_sidebar false }}col-lg-8{{ else }}col-lg-10 mx-auto{{ end }}">
+            <article class="blog-post">
+                <header class="mb-5">
+                    <!-- Categorías -->
+                    <div class="mb-3">
+                        {{ range .Params.categories }}
+                        <span class="badge bg-primary-subtle text-primary text-uppercase small fw-bold me-1">{{ .
+                            }}</span>
+                        {{ end }}
+                    </div>
+
+                    <!-- Título -->
+                    <h1 class="display-4 fw-bold mb-3">{{ .Title }}</h1>
+
+                    <!-- Metadatos -->
+                    <div class="d-flex align-items-center text-muted small mb-4">
+                        <div class="me-4"><i class="far fa-calendar-alt me-1"></i> {{ .Date.Format "02 Jan 2006" }}
+                        </div>
+                        {{ if .Params.author }}<div class="me-4"><i class="far fa-user me-1"></i> {{ .Params.author }}
+                        </div>{{ end }}
+                        <div><i class="far fa-clock me-1"></i> {{ .ReadingTime }} min read</div>
+                    </div>
+
+                    <!-- Thumbnail en el post (opcional) -->
+                    {{ with .Params.thumbnail }}
+                    {{ $img := resources.Get . }}
+                    {{ if $img }}
+                    {{ $processed := $img.Fill "1200x600 Center" }}
+                    <img src="{{ $processed.RelPermalink }}" class="img-fluid rounded-4 shadow-sm mb-5"
+                        alt="{{ $.Title }}">
+                    {{ end }}
+                    {{ end }}
+                </header>
+
+                <!-- Cuerpo del Post -->
+                <div class="post-content lead-first-letter">
+                    {{ .Content }}
+                </div>
+
+                <!-- Tags -->
+                {{ with .Params.tags }}
+                <div class="mt-5 pt-4 border-top">
+                    <div class="d-flex flex-wrap gap-2">
+                        {{ range . }}
+                        <a href="{{ " tags/" | relLangURL }}{{ . | urlize }}"
+                            class="btn btn-sm btn-outline-secondary rounded-pill px-3">#{{ . }}</a>
+                        {{ end }}
+                    </div>
+                </div>
+                {{ end }}
+            </article>
+        </div>
+
+        <!-- Sidebar -->
+        {{ if ne .Params.show_sidebar false }}
+        <aside class="col-lg-4">
+            <div class="sticky-top" style="top: 2rem;">
+                <!-- Tabla de Contenidos (TOC) en Sidebar -->
+                {{ if ne .Params.show_toc false }}
+                <div class="card border-0 shadow-sm mb-4 toc-card">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3 text-uppercase small letter-spacing-wide">{{ T "table_of_contents" |
+                            default "Tabla de Contenidos" }}</h5>
+                        <div class="toc-content">
+                            {{ .TableOfContents }}
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+
+                <!-- Posts Relacionados -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-4 text-uppercase small letter-spacing-wide">{{ T "related_posts" | default
+                            "Posts Relacionados" }}</h5>
+                        {{ $related := .Site.RegularPages.Related . | first 3 }}
+                        {{ with $related }}
+                        <ul class="list-unstyled mb-0">
+                            {{ range . }}
+                            <li class="mb-3 pb-3 border-bottom last-child-no-border">
+                                <a href="{{ .RelPermalink }}"
+                                    class="text-decoration-none text-dark fw-bold d-block mb-1 hover-primary">{{ .Title
+                                    }}</a>
+                                <small class="text-muted">{{ .Date.Format "02 Jan 2006" }}</small>
+                            </li>
+                            {{ end }}
+                        </ul>
+                        {{ else }}
+                        <p class="small text-muted mb-0">{{ T "no_related_posts" | default "No hay posts relacionados."
+                            }}</p>
+                        {{ end }}
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="card border-0 bg-primary text-white shadow-sm">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">{{ T "newsletter_title" | default "Suscríbete" }}</h5>
+                        <p class="small mb-4">{{ T "newsletter_text" | default "Suscríbete para recibir novedades." }}
+                        </p>
+                        <form class="d-grid gap-2">
+                            <input type="email" class="form-control form-control-sm" placeholder="Email">
+                            <button type="submit" class="btn btn-light btn-sm fw-bold text-primary">{{ T "subscribe" |
+                                default "Suscribirse" }}</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        {{ end }}
+    </div>
+</div>
+{{ end }}

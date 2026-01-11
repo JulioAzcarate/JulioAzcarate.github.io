@@ -1,0 +1,232 @@
+# ==============================================================================
+# Configuración Global del Sitio
+# ==============================================================================
+
+# La URL base de tu sitio web. Es crucial para que los enlaces se generen correctamente
+# cuando publiques tu sitio (por ejemplo, en GitHub Pages).
+# Cambia esto por tu dominio real cuando lo tengas (ej: "https://julioazcarate.github.io/")
+baseURL = "https://JulioAzcarate.github.io/"
+# El título general del sitio. Se usa en la pestaña del navegador y en metadatos.
+title = "Julio Azcárate"
+# Idioma predeterminado del contenido.
+defaultContentLanguage = "es"
+# Si es 'false', el idioma predeterminado se sirve en la raíz (ej: example.com/).
+# Si es 'true', se serviría en example.com/es/.
+defaultContentLanguageInSubdir = false
+# Formato de metadatos para nuevo contenido (yaml, toml, json)
+
+# ==============================================================================
+# Configuración de Params
+# ==============================================================================
+[params]
+[params.author]
+first_name = "Julio"
+middle_name = "César"
+last_name = "Azcárate"
+avatar = "images/github-avatar.jpeg"  # Ruta relativa a la carpeta 'assets' o 'static'
+
+[params.social]
+email = "julioazcarate@gmail.com"
+github_user = "julioazcarate"
+linkedin_user = "julioazcarate"
+twitter_user = "julioazcarate"
+researchgate_user = "julioazcarate"
+orcid_user = "julioazcarate"
+google_scholar_user = "julioazcarate"
+
+# --- Configuración de la Página de Inicio ---
+# Definimos qué secciones mostrar y en qué orden.
+# Cada sección debe tener un 'template' que corresponda a un archivo en layouts/partials/home/
+[params.homepage]
+[[params.homepage.sections]]
+template = "hero"
+weight = 10
+
+[[params.homepage.sections]]
+template = "about"
+weight = 20
+
+[[params.homepage.sections]]
+template = "featured_content"
+weight = 25
+title = "research_title"
+source = "research"  # Carpeta de contenido a mostrar
+count = 3
+
+[[params.homepage.sections]]
+template = "featured_content"
+weight = 30
+title = "projects_title"
+source = "projects"  # Carpeta de contenido a mostrar
+count = 3
+
+[[params.homepage.sections]]
+template = "featured_content"
+weight = 40
+title = "latest_posts_title"
+source = "blog"
+count = 3
+
+[[params.homepage.sections]]
+template = "contact"
+weight = 50
+
+[[params.homepage.sections]]
+template = "rss"
+weight = 60
+
+# ==============================================================================
+# Configuración de Idiomas (Multilingüe)
+# ==============================================================================
+[languages]
+# --- Configuración para Español (Idioma por defecto) ---
+[languages.es]
+languageName = "Español"  # Nombre que aparece en el selector de idiomas
+languageCode = "es"  # Código de idioma (ISO)
+weight = 1  # Prioridad (1 es el primero)
+title = "Julio Azcárate"  # Título específico para este idioma
+
+[languages.es.params]
+description = "Aquí encontrarás información sobre mis proyectos, publicaciones y experiencia profesional."
+
+# Menú de navegación para Español
+[languages.es.menu]
+[[languages.es.menu.main]]
+identifier = "home"
+name = "Inicio"
+url = "/"
+weight = 10  # Orden de aparición (menor número = más a la izquierda)
+
+[[languages.es.menu.main]]
+identifier = "blog"
+name = "Blog"
+url = "/blog/"
+weight = 20
+
+[[languages.es.menu.main]]
+identifier = "cv"
+name = "CV"
+url = "/cv/"
+weight = 30
+
+[[languages.es.menu.main]]
+identifier = "research"
+name = "Investigación"
+url = "/research/"
+weight = 40
+
+[[languages.es.menu.main]]
+identifier = "projects"
+name = "Proyectos"
+url = "/projects/"
+weight = 50
+
+# --- Configuración para Inglés ---
+[languages.en]
+languageName = "English"
+languageCode = "en"
+weight = 2
+title = "Julio Azcarate"
+
+[languages.en.params]
+description = "Here you will find information about my projects, publications, and professional experience."
+
+# Menú de navegación para Inglés
+[languages.en.menu]
+[[languages.en.menu.main]]
+identifier = "home"
+name = "Home"
+url = "/"
+weight = 10
+
+[[languages.en.menu.main]]
+identifier = "blog"
+name = "Blog"
+url = "/blog/"
+weight = 20
+
+[[languages.en.menu.main]]
+identifier = "cv"
+name = "CV"
+url = "/cv/"
+weight = 30
+
+[[languages.en.menu.main]]
+identifier = "research"
+name = "Research"
+url = "/research/"
+weight = 40
+
+[[languages.en.menu.main]]
+identifier = "projects"
+name = "Projects"
+url = "/projects/"
+weight = 50
+
+# ==============================================================================
+# Configuración de Módulos y Archivos (Mounts)
+# ==============================================================================
+# Hugo usa "mounts" para mapear carpetas del sistema a carpetas virtuales de Hugo.
+# Esto es muy poderoso para organizar tus archivos.
+[module]
+# Mapeo estándar de carpetas (assets, static, content, layouts)
+[[module.mounts]]
+source = "assets"
+target = "assets"
+
+[[module.mounts]]
+source = "static"
+target = "static"
+
+[[module.mounts]]
+source = "content"
+target = "content"
+
+[[module.mounts]]
+source = "layouts"
+target = "layouts"
+
+# --- Integración con Bootstrap, FontAwesome y Academicons ---
+# Mapeamos node_modules a assets/node_modules para poder importar desde SCSS
+[[module.mounts]]
+source = "node_modules"
+target = "assets/node_modules"
+
+# Mapeamos las fuentes de FontAwesome para que sean accesibles públicamente
+[[module.mounts]]
+source = "node_modules/@fortawesome/fontawesome-free/webfonts"
+target = "static/webfonts"
+
+# Mapeamos las fuentes de Academicons
+[[module.mounts]]
+source = "node_modules/academicons/fonts"
+target = "static/fonts"
+
+# ==============================================================================
+# Configuración de Contenido Relacionado
+# ==============================================================================
+[related]
+threshold = 80
+includeNewer = false
+toLower = false
+
+[[related.indices]]
+name = "tags"
+weight = 100
+
+[[related.indices]]
+name = "categories"
+weight = 80
+
+[[related.indices]]
+name = "date"
+weight = 10
+
+# ==============================================================================
+# Caché y Despliegue
+# ==============================================================================
+# Configuración necesaria para evitar problemas con la caché de recursos
+# en algunos servicios de hosting como GitHub Pages.
+[caches]
+[caches.images]
+dir = ":cacheDir/images"

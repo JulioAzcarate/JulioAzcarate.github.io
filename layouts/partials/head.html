@@ -1,0 +1,48 @@
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- 
+        Título Dinámico:
+        Si estamos en la página de inicio (.IsHome), muestra solo el título del sitio.
+        Si estamos en otra página, muestra "Título de la Página | Título del Sitio".
+    -->
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+    <meta name="description" content="{{ .Params.description | default .Site.Params.description }}">
+
+    <!-- 
+        PROCESAMIENTO DE ASSETS (HUGO PIPES):
+        1. resources.Get: Busca el archivo SCSS en /assets/scss/
+        2. toCSS: Lo compila a CSS estándar usando Dart Sass.
+    -->
+    {{ $options := dict "transpiler" "dartsass" }}
+    {{ $main := resources.Get "scss/main.scss" | toCSS $options }}
+
+    <!-- 
+        3. resources.Get: Busca el CSS de Academicons (que montamos desde node_modules).
+    -->
+    {{ $academicons := resources.Get "node_modules/academicons/css/academicons.css" }}
+
+    <!-- 
+        4. slice + Concat: Une el CSS principal y el de Academicons en un solo archivo.
+        5. minify: Elimina espacios y comentarios para reducir peso.
+        6. fingerprint: Agrega un hash único al nombre del archivo para caché (ej: bundle.a1b2c3.css).
+    -->
+    {{ $style := slice $main $academicons | resources.Concat "css/bundle.css" | minify | fingerprint }}
+
+    <!-- .RelPermalink genera la URL relativa final del archivo procesado -->
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+
+    <!-- 
+        Script del Tema (Dark/Light):
+        Lo cargamos aquí en el head para evitar el "parpadeo" (FOUC).
+        Queremos que el tema se aplique ANTES de que el usuario vea nada.
+    -->
+    {{ $theme := resources.Get "js/theme.js" | minify | fingerprint }}
+    <script src="{{ $theme.RelPermalink }}"></script>
+</head>

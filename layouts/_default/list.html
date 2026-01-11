@@ -1,0 +1,62 @@
+{{ define "main" }}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-9 mx-auto">
+            <h1 class="display-4 fw-bold mb-5 text-uppercase letter-spacing-tight">{{ .Title }}</h1>
+
+            <div class="row g-4">
+                {{ range .Pages }}
+                <div class="col-12">
+                    <div class="card h-100 border-0 shadow-sm overflow-hidden blog-card">
+                        <div class="row g-0">
+                            {{ $thumb := .Params.thumbnail }}
+                            {{ if $thumb }}
+                            <div class="col-md-4">
+                                {{ $img := resources.Get $thumb }}
+                                {{ if $img }}
+                                {{ $processed := $img.Fill "600x400 Center" }}
+                                <img src="{{ $processed.RelPermalink }}" class="img-fluid h-100 w-100 object-fit-cover"
+                                    alt="{{ .Title }}">
+                                {{ else }}
+                                <div
+                                    class="bg-secondary h-100 w-100 d-flex align-items-center justify-content-center text-white opacity-25">
+                                    <i class="fas fa-image fa-3x"></i>
+                                </div>
+                                {{ end }}
+                            </div>
+                            {{ end }}
+                            <div class="{{ if $thumb }}col-md-8{{ else }}col-12{{ end }}">
+                                <div class="card-body p-4">
+                                    <div class="mb-2">
+                                        {{ range .Params.categories }}
+                                        <span
+                                            class="badge bg-primary-subtle text-primary text-uppercase small fw-bold me-1">{{
+                                            . }}</span>
+                                        {{ end }}
+                                    </div>
+                                    <h2 class="card-title h3 fw-bold mb-3">
+                                        <a href="{{ .RelPermalink }}" class="text-decoration-none text-dark">{{ .Title
+                                            }}</a>
+                                    </h2>
+                                    <p class="card-text text-muted mb-4">{{ .Summary | truncate 180 }}</p>
+                                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                                        <div class="small text-muted">
+                                            <i class="far fa-calendar-alt me-1"></i> {{ .Date.Format "02 Jan 2006" }}
+                                        </div>
+                                        <a href="{{ .RelPermalink }}"
+                                            class="btn btn-link p-0 text-primary fw-bold text-decoration-none text-uppercase small">
+                                            {{ T "read_more" | default "Leer más" }} <i
+                                                class="fas fa-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+</div>
+{{ end }}

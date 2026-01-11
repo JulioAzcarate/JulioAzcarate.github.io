@@ -1,0 +1,230 @@
+# CV Académico - Julio César Azcárate
+# Estructura basada en JSON Resume (adaptada para Hugo)
+
+basics:
+  name: "Julio César Azcárate"
+  label: "Investigador Adjunto - CONICET"
+  image: ""
+  email: "jcazcarate@cab.cnea.gov.ar"
+  phone: "+54 (294) 444 5147 Int. 5147"
+  url: "https://fisica.cab.cnea.gov.ar/metales"
+  summary: "Investigador especializado en nanomateriales y microscopía electrónica de transmisión (TEM). Experiencia en caracterización estructural y química de nanopartículas metálicas, con énfasis en el estudio del daño por irradiación y aplicaciones en catálisis."
+  location:
+    address: "Centro Atómico Bariloche - CNEA"
+    city: "San Carlos de Bariloche"
+    countryCode: "AR"
+    region: "Río Negro"
+  profiles:
+    - network: "ORCID"
+      username: "0000-0002-1114-4611"
+      url: "https://orcid.org/0000-0002-1114-4611"
+    - network: "Google Scholar"
+      username: "Julio Azcárate"
+      url: "https://scholar.google.com/citations?user=ocelNVUAAAAJ&hl"
+    - network: "ResearchGate"
+      username: "JulioAzcarate"
+      url: "https://www.researchgate.net/profile/JulioAzcarate"
+    - network: "LinkedIn"
+      username: "Julio-Azcarate"
+      url: "https://www.linkedin.com/in/Julio-Azcarate"
+
+work:
+  - name: "CONICET / Centro Atómico Bariloche"
+    position: "Investigador Adjunto"
+    url: "https://www.conicet.gov.ar"
+    startDate: "2020"
+    endDate: "Presente"
+    summary: "Investigación en nanomateriales y microscopía electrónica."
+    highlights:
+      - "Investigador Principal en proyecto PICT-2018-01306 sobre daño por irradiación en nanomateriales"
+      - "Desarrollo de técnicas avanzadas de caracterización por TEM (HRTEM, EELS, EDS)"
+      - "Colaboración en proyectos de nanopartículas metálicas con aplicaciones en catálisis"
+  
+  - name: "CONICET / Centro Atómico Bariloche"
+    position: "Investigador Asistente"
+    url: "https://www.conicet.gov.ar"
+    startDate: "2017"
+    endDate: "2020"
+    summary: "Investigación postdoctoral en nanomateriales."
+    highlights:
+      - "Co-investigador en proyecto PIP-CONICET sobre nanopartículas metálicas"
+      - "Publicación de artículos en revistas internacionales de alto impacto"
+  
+  - name: "CONICET"
+    position: "Becario Postdoctoral"
+    url: "https://www.conicet.gov.ar"
+    startDate: "2015"
+    endDate: "2017"
+    summary: "Investigación postdoctoral en química de nanomateriales."
+    highlights:
+      - "Desarrollo de sensores fluorescentes basados en nanopartículas metálicas"
+      - "Caracterización estructural mediante técnicas de microscopía avanzada"
+  
+  - name: "Universidad Nacional de La Plata"
+    position: "Ayudante Diplomado de Docencia"
+    url: "https://www.unlp.edu.ar"
+    startDate: "2011"
+    endDate: "2017"
+    summary: "Docencia en cursos de Química Orgánica."
+    highlights:
+      - "Química Orgánica Básica, Avanzada, Análisis y Síntesis"
+      - "Supervisión de trabajos prácticos de laboratorio"
+
+education:
+  - institution: "Universidad Nacional de La Plata (UNLP)"
+    url: "https://www.unlp.edu.ar"
+    area: "Química"
+    studyType: "Doctorado en Ciencias Exactas"
+    startDate: "2009"
+    endDate: "2014"
+    score: "10/10 (Sobresaliente)"
+    thesis:
+      title: "Estudio sobre la modificación de nanopartículas metálicas para el desarrollo de sensores fluorescentes foto-modulables"
+      supervisors: ["M. H. Fonticelli", "E. A. Jares-Erijman"]
+  
+  - institution: "Universidad Nacional de La Plata (UNLP)"
+    url: "https://www.unlp.edu.ar"
+    area: "Química Orgánica"
+    studyType: "Licenciatura en Química"
+    startDate: "2003"
+    endDate: "2009"
+    score: "8.17/10"
+
+awards:
+  - title: "Beca Postdoctoral"
+    date: "2015"
+    awarder: "CONICET"
+    summary: "Beca de investigación postdoctoral"
+  
+  - title: "Beca Doctoral Tipo II"
+    date: "2012"
+    awarder: "CONICET / ANPCyT"
+    summary: "Beca doctoral para finalización de tesis"
+  
+  - title: "Membresía Honoraria (Nano-Bio-Med)"
+    date: "2011"
+    awarder: "ICTP, Trieste, Italia"
+    summary: "Participación en escuela internacional de nanociencia"
+  
+  - title: "Beca Doctoral Tipo I"
+    date: "2009"
+    awarder: "CONICET / ANPCyT"
+    summary: "Beca doctoral de iniciación"
+
+grants:
+  - title: "PICT-2018-01306: Estudio del daño por irradiación en nanomateriales"
+    role: "Investigador Principal"
+    agency: "Agencia Nacional de Promoción Científica y Tecnológica (ANPCyT)"
+    amount: "700,000 ARS"
+    period: "2019 - 2022"
+  
+  - title: "PIP-CONICET: Nanopartículas metálicas con aplicaciones en catálisis"
+    role: "Miembro / Co-Investigador"
+    agency: "CONICET"
+    period: "2017 - 2019"
+
+teaching:
+  postgraduate:
+    - course: "Introducción a la Microscopía Electrónica de Transmisión (TEM)"
+      role: "Ayudante de Trabajos Prácticos"
+      institution: "Instituto Balseiro"
+      period: "2016 - Presente"
+  
+  undergraduate:
+    - course: "Química Orgánica (Básica, Avanzada, Análisis, Síntesis)"
+      role: "Ayudante Diplomado"
+      institution: "UNLP"
+      period: "2007 - 2014"
+  
+  supervision:
+    - student: "Lic. Natalia D. Aagaard"
+      type: "Beca de entrenamiento de verano"
+      topic: "Síntesis y estabilidad coloidal de nanopartículas de plata"
+      date: "2016"
+    
+    - student: "Maria Ángela Alvarez Manso"
+      type: "Tesis de Licenciatura (Experimental)"
+      topic: "Funcionalización de nanopartículas de plata"
+      period: "2012 - 2013"
+
+outreach:
+  oral_presentations:
+    - date: "Marzo 2019"
+      type: "Charla Invitada"
+      event: "Congreso Argentino de Química"
+      title: "Alcances de TEM en la caracterización química y estructural de nanomateriales"
+    
+    - date: "Mayo 2018"
+      type: "Charla Invitada"
+      event: "5° Congreso Argentino de Microscopía"
+      title: "Caracterización de nanopartículas en matriz compleja"
+    
+    - date: "Abril 2016"
+      event: "4° Congreso Argentino de Microscopía"
+      title: "Daño por radiación inducido por TEM"
+  
+  poster_presentations:
+    total: 17
+    highlight: "XIV Reunión Anual de la Asociación Argentina de Cristalografía (2018): Interpretación de imágenes HRTEM de nanopartículas de Ag"
+
+reviewer:
+  journals:
+    - "Langmuir (ACS)"
+    - "Journal of Physical Chemistry C (ACS)"
+    - "Journal of Colloid and Interface Science (Elsevier)"
+  
+  agencies:
+    - "Evaluador de Proyectos PICT (FONCYT, Argentina)"
+    - "Evaluador de Proyectos NCN (Polonia)"
+
+skills:
+  - name: "Técnicas Experimentales"
+    level: "Experto"
+    keywords:
+      - "TEM (Microscopía Electrónica de Transmisión)"
+      - "HRTEM (Alta Resolución)"
+      - "EELS (Espectroscopía de Pérdida de Energía)"
+      - "EDS/EDX (Espectroscopía de Rayos X)"
+      - "XPS (Espectroscopía Fotoelectrónica de Rayos X)"
+      - "XAFS (Métodos de Sincrotrón)"
+      - "DLS, FT-IR, UV-Vis"
+  
+  - name: "Software y Análisis"
+    level: "Avanzado"
+    keywords:
+      - "Digital Micrograph"
+      - "ImageJ"
+      - "JEMS"
+      - "Igor Pro"
+      - "CasaXPS"
+      - "Origin"
+      - "QtiPlot"
+  
+  - name: "Documentación y Programación"
+    level: "Intermedio"
+    keywords:
+      - "LaTeX"
+      - "Zotero"
+      - "Mendeley"
+      - "Python (Básico)"
+  
+  - name: "Diseño Gráfico"
+    level: "Intermedio"
+    keywords:
+      - "Corel"
+      - "Inkscape"
+      - "Gimp"
+
+languages:
+  - language: "Español"
+    fluency: "Nativo"
+  
+  - language: "Inglés"
+    fluency: "Avanzado (Lectura/Escritura Científica)"
+
+memberships:
+  - organization: "AACr"
+    name: "Asociación Argentina de Cristalografía"
+  
+  - organization: "SAMIC"
+    name: "Sociedad Argentina de Microscopía"

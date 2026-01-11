@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- 
+    baseof.html es la PLANTILLA MAESTRA de Hugo.
+    Todas las páginas del sitio heredarán esta estructura básica.
+    Aquí definimos lo que se repite en todas partes: <html>, <head>, <body>, header y footer.
+-->
+<html lang="{{ .Site.LanguageCode }}">
+<!-- Incluimos el partial 'head.html' que contiene metadatos, CSS y scripts de carga -->
+{{- partial "head.html" . -}}
+
+<body>
+    <!-- 
+            Incluimos los iconos SVG al principio del body.
+            Esto permite usarlos en cualquier parte del sitio con <use href="#id-icono">
+        -->
+    {{- partial "icons.html" . -}}
+
+    <!-- Barra de navegación superior -->
+    {{- partial "header.html" . -}}
+
+    <!-- 
+            AQUÍ COMIENZA LA MAGIA DE HUGO:
+            El bloque "main" es un marcador de posición.
+            Cada página específica (home, blog, single) "inyectará" su contenido aquí.
+            Si una plantilla no define un bloque "main", no se mostrará nada en esta sección.
+        -->
+    <main id="main-content" class="container py-4">
+        {{- block "main" . }}{{- end }}
+    </main>
+
+    <!-- Pie de página -->
+    {{- partial "footer.html" . -}}
+
+    <!-- Scripts JS al final para no bloquear la carga visual -->
+    {{- partial "scripts.html" . -}}
+</body>
+
+</html>

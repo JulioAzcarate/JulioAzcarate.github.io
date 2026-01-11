@@ -1,0 +1,431 @@
+{{ $cv := index site.Data.cv .Lang }}
+
+{{ if $cv }}
+<div class="cv-modern-container">
+    <!-- Header Section - ModernCV Style -->
+    <header class="cv-modern-header">
+        <div class="cv-header-content">
+            <div class="cv-header-left">
+                <h1 class="cv-name">{{ $cv.basics.name }}</h1>
+                <p class="cv-title">{{ $cv.basics.label }}</p>
+            </div>
+            <div class="cv-header-right">
+                <div class="cv-contact-info">
+                    {{ with $cv.basics.email }}
+                    <div class="cv-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:{{ . }}">{{ . }}</a>
+                    </div>
+                    {{ end }}
+                    {{ with $cv.basics.phone }}
+                    <div class="cv-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>{{ . }}</span>
+                    </div>
+                    {{ end }}
+                    {{ with $cv.basics.url }}
+                    <div class="cv-contact-item">
+                        <i class="fas fa-globe"></i>
+                        <a href="{{ . }}" target="_blank">{{ . }}</a>
+                    </div>
+                    {{ end }}
+                    {{ with $cv.basics.location }}
+                    <div class="cv-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>{{ .city }}, {{ .countryCode }}</span>
+                    </div>
+                    {{ end }}
+                </div>
+                {{ with $cv.basics.profiles }}
+                <div class="cv-social-links">
+                    {{ range . }}
+                    <a href="{{ .url }}" target="_blank" class="cv-social-link" title="{{ .network }}">
+                        {{ if eq .network "ORCID" }}
+                        <i class="ai ai-orcid"></i>
+                        {{ else if eq .network "Google Scholar" }}
+                        <i class="ai ai-google-scholar"></i>
+                        {{ else if eq .network "ResearchGate" }}
+                        <i class="ai ai-researchgate"></i>
+                        {{ else if eq .network "LinkedIn" }}
+                        <i class="fab fa-linkedin"></i>
+                        {{ else if eq .network "GitHub" }}
+                        <i class="fab fa-github"></i>
+                        {{ else }}
+                        <i class="fas fa-link"></i>
+                        {{ end }}
+                    </a>
+                    {{ end }}
+                </div>
+                {{ end }}
+            </div>
+        </div>
+    </header>
+
+    <!-- Summary Section -->
+    {{ with $cv.basics.summary }}
+    <section class="cv-modern-section">
+        <h2 class="cv-section-title">
+            <span class="cv-section-icon"><i class="fas fa-user"></i></span>
+            <span>{{ T "cv_summary" | default "Resumen Profesional" }}</span>
+        </h2>
+        <div class="cv-section-content">
+            <p class="cv-summary">{{ . }}</p>
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Work Experience -->
+    {{ with $cv.work }}
+    <section class="cv-modern-section">
+        <h2 class="cv-section-title">
+            <span class="cv-section-icon"><i class="fas fa-briefcase"></i></span>
+            <span>{{ T "cv_experience" | default "Experiencia Profesional" }}</span>
+        </h2>
+        <div class="cv-section-content">
+            {{ range . }}
+            <div class="cv-entry">
+                <div class="cv-entry-header">
+                    <div class="cv-entry-main">
+                        <h3 class="cv-entry-title">{{ .position }}</h3>
+                        <p class="cv-entry-subtitle">{{ .name }}</p>
+                    </div>
+                    <div class="cv-entry-date">
+                        <i class="far fa-calendar-alt"></i>
+                        <span>{{ .startDate }} — {{ .endDate }}</span>
+                    </div>
+                </div>
+                {{ with .summary }}
+                <p class="cv-entry-description">{{ . }}</p>
+                {{ end }}
+                {{ with .highlights }}
+                <ul class="cv-entry-highlights">
+                    {{ range . }}
+                    <li>{{ . }}</li>
+                    {{ end }}
+                </ul>
+                {{ end }}
+            </div>
+            {{ end }}
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Education -->
+    {{ with $cv.education }}
+    <section class="cv-modern-section">
+        <h2 class="cv-section-title">
+            <span class="cv-section-icon"><i class="fas fa-graduation-cap"></i></span>
+            <span>{{ T "cv_education" | default "Formación Académica" }}</span>
+        </h2>
+        <div class="cv-section-content">
+            {{ range . }}
+            <div class="cv-entry">
+                <div class="cv-entry-header">
+                    <div class="cv-entry-main">
+                        <h3 class="cv-entry-title">{{ .studyType }} en {{ .area }}</h3>
+                        <p class="cv-entry-subtitle">{{ .institution }}</p>
+                    </div>
+                    <div class="cv-entry-date">
+                        <i class="far fa-calendar-alt"></i>
+                        <span>{{ .startDate }} — {{ .endDate }}</span>
+                    </div>
+                </div>
+                {{ with .score }}
+                <p class="cv-entry-score"><strong>Calificación:</strong> {{ . }}</p>
+                {{ end }}
+                {{ with .thesis }}
+                <div class="cv-thesis">
+                    <p class="cv-thesis-title"><i class="fas fa-book"></i> <strong>Tesis:</strong> <em>{{ .title }}</em>
+                    </p>
+                    <p class="cv-thesis-supervisors"><strong>Directores:</strong> {{ delimit .supervisors ", " }}</p>
+                </div>
+                {{ end }}
+            </div>
+            {{ end }}
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Grants and Funding -->
+    {{ with $cv.grants }}
+    <section class="cv-modern-section">
+        <h2 class="cv-section-title">
+            <span class="cv-section-icon"><i class="fas fa-hand-holding-usd"></i></span>
+            <span>{{ T "cv_grants" | default "Subsidios y Financiamiento" }}</span>
+        </h2>
+        <div class="cv-section-content">
+            {{ range . }}
+            <div class="cv-entry cv-entry-compact">
+                <div class="cv-entry-header">
+                    <div class="cv-entry-main">
+                        <h3 class="cv-entry-title-small">{{ .title }}</h3>
+                        <p class="cv-entry-meta">
+                            <span class="cv-badge cv-badge-role">{{ .role }}</span>
+                            <span class="cv-entry-agency">{{ .agency }}</span>
+                        </p>
+                    </div>
+                    <div class="cv-entry-date-compact">
+                        <span>{{ .period }}</span>
+                        {{ with .amount }}
+                        <span class="cv-amount">{{ . }}</span>
+                        {{ end }}
+                    </div>
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Teaching -->
+    {{ with $cv.teaching }}
+    <section class="cv-modern-section">
+        <h2 class="cv-section-title">
+            <span class="cv-section-icon"><i class="fas fa-chalkboard-teacher"></i></span>
+            <span>{{ T "cv_teaching" | default "Docencia" }}</span>
+        </h2>
+        <div class="cv-section-content">
+            {{ with .postgraduate }}
+            <h3 class="cv-subsection-title">Cursos de Posgrado</h3>
+            {{ range . }}
+            <div class="cv-entry cv-entry-compact">
+                <div class="cv-entry-header">
+                    <div class="cv-entry-main">
+                        <h4 class="cv-entry-title-small">{{ .course }}</h4>
+                        <p class="cv-entry-meta">{{ .role }} — {{ .institution }}</p>
+                    </div>
+                    <div class="cv-entry-date-compact">
+                        <span>{{ .period }}</span>
+                    </div>
+                </div>
+            </div>
+            {{ end }}
+            {{ end }}
+
+            {{ with .undergraduate }}
+            <h3 class="cv-subsection-title">Cursos de Grado</h3>
+            {{ range . }}
+            <div class="cv-entry cv-entry-compact">
+                <div class="cv-entry-header">
+                    <div class="cv-entry-main">
+                        <h4 class="cv-entry-title-small">{{ .course }}</h4>
+                        <p class="cv-entry-meta">{{ .role }} — {{ .institution }}</p>
+                    </div>
+                    <div class="cv-entry-date-compact">
+                        <span>{{ .period }}</span>
+                    </div>
+                </div>
+            </div>
+            {{ end }}
+            {{ end }}
+
+            {{ with .supervision }}
+            <h3 class="cv-subsection-title">Dirección y Supervisión</h3>
+            {{ range . }}
+            <div class="cv-entry cv-entry-compact">
+                <p class="cv-supervision-item">
+                    <strong>{{ .student }}</strong> — {{ .type }}<br>
+                    <em>{{ .topic }}</em>
+                    <span class="cv-date-inline">({{ .date }}{{ with .period }}{{ . }}{{ end }})</span>
+                </p>
+            </div>
+            {{ end }}
+            {{ end }}
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Outreach and Presentations -->
+    {{ with $cv.outreach }}
+    <section class="cv-modern-section">
+        <h2 class="cv-section-title">
+            <span class="cv-section-icon"><i class="fas fa-bullhorn"></i></span>
+            <span>{{ T "cv_outreach" | default "Divulgación y Presentaciones" }}</span>
+        </h2>
+        <div class="cv-section-content">
+            {{ with .oral_presentations }}
+            <h3 class="cv-subsection-title">Presentaciones Orales</h3>
+            {{ range . }}
+            <div class="cv-entry cv-entry-compact">
+                <p class="cv-presentation-item">
+                    {{ with .type }}<span class="cv-badge cv-badge-presentation">{{ . }}</span>{{ end }}
+                    <strong>{{ .title }}</strong><br>
+                    <em>{{ .event }}</em> — {{ .date }}
+                </p>
+            </div>
+            {{ end }}
+            {{ end }}
+
+            {{ with .poster_presentations }}
+            <h3 class="cv-subsection-title">Presentaciones en Póster</h3>
+            <p class="cv-poster-summary">
+                <strong>Total:</strong> {{ .total }} presentaciones<br>
+                {{ with .highlight }}<strong>Destacado:</strong> {{ . }}{{ end }}
+            </p>
+            {{ end }}
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Reviewer Activity -->
+    {{ with $cv.reviewer }}
+    <section class="cv-modern-section">
+        <h2 class="cv-section-title">
+            <span class="cv-section-icon"><i class="fas fa-user-check"></i></span>
+            <span>{{ T "cv_reviewer" | default "Actividad como Revisor" }}</span>
+        </h2>
+        <div class="cv-section-content">
+            <div class="cv-two-column">
+                {{ with .journals }}
+                <div class="cv-column">
+                    <h3 class="cv-subsection-title">Revistas Científicas</h3>
+                    <ul class="cv-simple-list">
+                        {{ range . }}
+                        <li>{{ . }}</li>
+                        {{ end }}
+                    </ul>
+                </div>
+                {{ end }}
+
+                {{ with .agencies }}
+                <div class="cv-column">
+                    <h3 class="cv-subsection-title">Agencias de Financiamiento</h3>
+                    <ul class="cv-simple-list">
+                        {{ range . }}
+                        <li>{{ . }}</li>
+                        {{ end }}
+                    </ul>
+                </div>
+                {{ end }}
+            </div>
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Publications -->
+    {{ with $cv.publications }}
+    <section class="cv-modern-section">
+        <h2 class="cv-section-title">
+            <span class="cv-section-icon"><i class="fas fa-file-alt"></i></span>
+            <span>{{ T "cv_publications" | default "Publicaciones" }}</span>
+        </h2>
+        <div class="cv-section-content">
+            {{ range . }}
+            {{ $pub := . }}
+            <div class="cv-publication">
+                <p class="cv-publication-authors">
+                    {{ range $index, $author := .authors }}
+                    {{ if eq $author "Julio Azcárate" }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end }}{{
+                    if lt (add $index 1) (len $pub.authors) }}, {{ end }}
+                    {{ end }}
+                </p>
+                <p class="cv-publication-title">{{ .name }}</p>
+                <p class="cv-publication-details">
+                    <em>{{ .journal }}</em>{{ with .volume }}, {{ . }}{{ end }}{{ with .issue }}({{ . }}){{ end }}{{
+                    with .pages }}, {{ . }}{{ end }} ({{ index (split .releaseDate "-") 0 }})
+                </p>
+                {{ with .doi }}
+                <p class="cv-publication-doi">
+                    <i class="ai ai-doi"></i> DOI: <a href="https://doi.org/{{ . }}" target="_blank">{{ . }}</a>
+                </p>
+                {{ end }}
+            </div>
+            {{ end }}
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Skills -->
+    {{ with $cv.skills }}
+    <section class="cv-modern-section">
+        <h2 class="cv-section-title">
+            <span class="cv-section-icon"><i class="fas fa-cogs"></i></span>
+            <span>{{ T "cv_skills" | default "Habilidades Técnicas" }}</span>
+        </h2>
+        <div class="cv-section-content">
+            <div class="cv-skills-grid">
+                {{ range . }}
+                <div class="cv-skill-category">
+                    <h3 class="cv-skill-category-title">{{ .name }}</h3>
+                    <div class="cv-skill-tags">
+                        {{ range .keywords }}
+                        <span class="cv-skill-tag">{{ . }}</span>
+                        {{ end }}
+                    </div>
+                </div>
+                {{ end }}
+            </div>
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Languages and Memberships -->
+    <div class="cv-two-column-section">
+        {{ with $cv.languages }}
+        <section class="cv-modern-section cv-half-section">
+            <h2 class="cv-section-title">
+                <span class="cv-section-icon"><i class="fas fa-language"></i></span>
+                <span>{{ T "cv_languages" | default "Idiomas" }}</span>
+            </h2>
+            <div class="cv-section-content">
+                <ul class="cv-language-list">
+                    {{ range . }}
+                    <li class="cv-language-item">
+                        <span class="cv-language-name">{{ .language }}</span>
+                        <span class="cv-language-fluency">{{ .fluency }}</span>
+                    </li>
+                    {{ end }}
+                </ul>
+            </div>
+        </section>
+        {{ end }}
+
+        {{ with $cv.memberships }}
+        <section class="cv-modern-section cv-half-section">
+            <h2 class="cv-section-title">
+                <span class="cv-section-icon"><i class="fas fa-users"></i></span>
+                <span>{{ T "cv_memberships" | default "Membresías" }}</span>
+            </h2>
+            <div class="cv-section-content">
+                <ul class="cv-simple-list">
+                    {{ range . }}
+                    <li><strong>{{ .organization }}:</strong> {{ .name }}</li>
+                    {{ end }}
+                </ul>
+            </div>
+        </section>
+        {{ end }}
+    </div>
+
+    <!-- Awards -->
+    {{ with $cv.awards }}
+    <section class="cv-modern-section">
+        <h2 class="cv-section-title">
+            <span class="cv-section-icon"><i class="fas fa-award"></i></span>
+            <span>{{ T "cv_awards" | default "Premios y Distinciones" }}</span>
+        </h2>
+        <div class="cv-section-content">
+            {{ range . }}
+            <div class="cv-entry cv-entry-compact">
+                <div class="cv-entry-header">
+                    <div class="cv-entry-main">
+                        <h3 class="cv-entry-title-small">{{ .title }}</h3>
+                        <p class="cv-entry-meta">{{ .awarder }}{{ with .summary }} — {{ . }}{{ end }}</p>
+                    </div>
+                    <div class="cv-entry-date-compact">
+                        <span>{{ .date }}</span>
+                    </div>
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </section>
+    {{ end }}
+</div>
+
+{{ else }}
+<div class="alert alert-warning my-5">
+    No se encontraron datos de CV para el idioma: {{ .Lang }}.
+    Asegúrate de que el archivo <code>data/cv/{{ .Lang }}.yaml</code> existe.
+</div>
+{{ end }}

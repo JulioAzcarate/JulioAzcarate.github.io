@@ -1,0 +1,35 @@
+{
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/JulioAzcarate/JulioAzcarate.github.io/issues"
+  },
+  "comments": {
+    "dependencies": {
+      "@popperjs/core": "project",
+      "bootstrap": "project"
+    },
+    "devDependencies": {}
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.1.0",
+    "@popperjs/core": "^2.11.8",
+    "academicons": "^1.9.5",
+    "bootstrap": "^5.3.8",
+    "sass-embedded": "^1.97.1"
+  },
+  "description": "",
+  "homepage": "https://github.com/JulioAzcarate/JulioAzcarate.github.io#readme",
+  "keywords": [],
+  "license": "ISC",
+  "main": "index.js",
+  "name": "julioazcarate.github.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JulioAzcarate/JulioAzcarate.github.io.git"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "type": "commonjs",
+  "version": "1.0.0"
+}
